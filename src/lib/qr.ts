@@ -94,7 +94,7 @@ function rsCalculateEcc(data: Uint8Array, eccCount: number): Uint8Array {
   for (let i = 0; i < data.length; i++) {
     const factor = data[i]! ^ remainder[0]!;
     for (let j = 0; j < eccCount - 1; j++) {
-      remainder[j] = remainder[j + 1]! ^ gfMul(gen[eccCount - j]!, factor);
+      remainder[j] = remainder[j + 1]! ^ gfMul(gen[eccCount - j - 1]!, factor);
     }
     remainder[eccCount - 1] = gfMul(gen[0]!, factor);
   }
